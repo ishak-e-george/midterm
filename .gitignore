@@ -1,0 +1,12 @@
+.env
+.dotnet/
+.vs/
+src/frontend/node_modules/
+src/frontend/dist/
+src/frontend/dist-ssr/
+src/frontend/.vite/
+src/frontend/.vite-temp/
+**/bin/
+**/obj/
+*.user
+*.suo

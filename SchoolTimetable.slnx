@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SchoolTimetable.Api/SchoolTimetable.Api.csproj" />
+    <Project Path="src/SchoolTimetable.Data/SchoolTimetable.Data.csproj" />
+    <Project Path="src/SchoolTimetable.Runner/SchoolTimetable.Runner.csproj" />
+    <Project Path="src/SchoolTimetable.Scheduling/SchoolTimetable.Scheduling.csproj" />
+  </Folder>
+</Solution>

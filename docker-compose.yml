@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: school_timetable_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-school_timetable}
+      POSTGRES_USER: ${POSTGRES_USER:-school_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-school_admin_change_me}
+      TZ: ${TZ:-Asia/Beirut}
+      PGTZ: ${PGTZ:-Asia/Beirut}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+      - ./postgres:/workspace-postgres:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  postgres-migrate:
+    image: postgres:18
+    container_name: school_timetable_postgres_migrate
+    profiles: ["tools"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: 5432
+      PGDATABASE: ${POSTGRES_DB:-school_timetable}
+      PGUSER: ${POSTGRES_USER:-school_admin}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-school_admin_change_me}
+    volumes:
+      - ./postgres:/workspace-postgres:ro
+    entrypoint: ["/bin/sh", "/workspace-postgres/scripts/run-migrations.sh"]
+    restart: "no"
+
+volumes:
+  postgres_data:

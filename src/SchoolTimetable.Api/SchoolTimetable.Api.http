@@ -1,0 +1,6 @@
+@SchoolTimetable.Api_HostAddress = http://localhost:5263
+
+GET {{SchoolTimetable.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

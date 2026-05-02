@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface-primary: #FFFFFF;
+  --color-surface-secondary: #F7F8FA;
+  --color-surface-tertiary: #EEF0F4;
+  --color-surface-inverse: #0062FF;
+  
+  --color-foreground-primary: #1A1A1A;
+  --color-foreground-secondary: #4B5563;
+  --color-foreground-inverse: #FFFFFF;
+  
+  --color-accent-primary: #0062FF;
+  
+  --color-border-subtle: #E5E7EB;
+  
+  --radius-sm: 4px;
+  --radius-lg: 8px;
+  
+  --shadow-sm: 0px 1px 2px #0000000a;
+}
+
+@layer base {
+  body {
+    @apply bg-surface-secondary text-foreground-primary;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent-primary text-foreground-inverse px-4 py-2 rounded-sm font-semibold flex items-center gap-2 hover:opacity-90 transition-opacity;
+  }
+
+  .card {
+    @apply bg-surface-primary p-6 rounded-lg shadow-sm flex flex-col gap-4;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 p-3 rounded-sm transition-colors;
+  }
+
+  .nav-item-active {
+    @apply bg-surface-tertiary text-foreground-primary font-semibold;
+  }
+
+  .nav-item-inactive {
+    @apply text-foreground-secondary hover:bg-surface-tertiary/50;
+  }
+
+  .table-container {
+    @apply bg-surface-primary rounded-lg overflow-hidden flex flex-col;
+  }
+
+  .table-header {
+    @apply bg-surface-tertiary p-4 flex items-center;
+  }
+
+  .table-row {
+    @apply p-4 flex items-center border-t border-border-subtle;
+  }
+}
